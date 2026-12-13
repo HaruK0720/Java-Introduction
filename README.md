@@ -44,3 +44,5 @@ Javaをこれから学ぶ方、基礎を復習したい方など、どなたで�
 [【Java入門】変数の宣言・初期化・代入・再代入の基本](https://github.com/HaruK0720/Java-Introduction/blob/main/011-java-variable-declaration-initialization-reassignment.md)
 
 [【Java入門】変数名の付け方を解説｜使える文字・予約語・キャメルケースの基本](https://github.com/HaruK0720/Java-Introduction/blob/main/012-java-variable-naming-rules-keywords-camelcase.md)
+
+[【Java入門】データ型の種類と使い分け｜8つのプリミティブ型とStringを理解する](https://github.com/HaruK0720/Java-Introduction/blob/main/013-java-primitive-data-types-string.md)
