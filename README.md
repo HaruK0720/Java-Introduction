@@ -48,3 +48,5 @@ Javaをこれから学ぶ方、基礎を復習したい方など、どなたで�
 [【Java入門】データ型の種類と使い分け｜8つのプリミティブ型とStringを理解する](https://github.com/HaruK0720/Java-Introduction/blob/main/013-java-primitive-data-types-string.md)
 
 [【Java入門】intとIntegerは何が違う？プリミティブ型・参照型・ラッパークラスの仕組み](https://github.com/HaruK0720/Java-Introduction/blob/main/014-java-primitive-reference-types-wrapper-autoboxing.md)
+
+[【Java入門】finalとstatic finalの使い分け｜定数の書き方と再代入のルール](https://github.com/HaruK0720/Java-Introduction/blob/main/015-java-final-variables-static-constants.md)
