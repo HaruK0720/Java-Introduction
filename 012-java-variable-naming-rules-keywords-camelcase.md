@@ -2,18 +2,17 @@
 
 <br>
 
-
 ## はじめに
 
 Javaでは、変数に好きな名前を付けられます。しかし、どんな文字列でも使えるわけではありません。また、文法上は正しくても、何を表すのかわからない名前では、コードを読みにくくしてしまいます。
 
 この記事ではJava 17を基準に、**変数名に使える文字・予約語・大文字小文字の区別**と、読みやすい名前を付けるための**キャメルケース**を解説します。
 
-<br><br><br>
+<br><br>
 
 ## 変数名は「識別子」の一種
 
-変数名のように、プログラム内のものを区別する名前を**識別子（identifier）**といいます。
+変数名のように、プログラム内のものを区別する名前を**識別子**（identifier）といいます。
 
 例えば、次の`studyMinutes`が変数名です。
 
@@ -48,7 +47,7 @@ int studyMinutes = 45;
 
 ## 予約語は変数名に使えない
 
-Javaでは、`int`・`class`・`public`・`if`など、言語として特別な役割を持つ**キーワード（予約語）**を変数名にできません。
+Javaでは、`int`・`class`・`public`・`if`など、キーワードのうち**予約語**にあたるものを変数名にできません。次の例はコメントにしてあります。確認するときは、`main`の中で宣言の先頭の`//`を1行ずつ外してください。
 
 ```java
 // いずれもコンパイルエラーになる例
@@ -57,9 +56,9 @@ Javaでは、`int`・`class`・`public`・`if`など、言語として特別な�
 // int if = 3;
 ```
 
-また、`true`・`false`・`null`も変数名として使用できません。これらは厳密にはキーワードではなく、真偽値や`null`を表すリテラルです。
+また、`true`・`false`・`null`も変数名として使用できません。これらはキーワードには含まれません。ソースコードに値を直接書く**リテラル**です。
 
-Java 17の`var`や`record`などは、すべての場面で禁止される予約語とは異なり、**一部の文脈で特別な意味を持つ識別子**です。初学者は混乱を避けるため、こうした名前も変数名に選ばない方がよいでしょう。
+Java 17の`var`や`record`は、特定の位置でキーワードとして働く**文脈依存キーワード**です。例えば、`int record = 1;`のように変数名として使えます。ただし、混乱を避けるため、ここでは役割が伝わる別の名前を選びましょう。
 
 <br><br>
 
@@ -74,11 +73,11 @@ int Score = 90;
 
 これは文法上有効ですが、見間違えやすいため、同じ場所で似た名前を使うのは避けましょう。変数名は通常、小文字で始めます。
 
-<br><br><br>
+<br><br>
 
 ## キャメルケースで読みやすくする
 
-複数の英単語から名前を作る場合は、最初を小文字にし、2語目以降の先頭だけを大文字にする**ローワーキャメルケース（lowerCamelCase）**が一般的です。
+複数の英単語から名前を作る場合は、最初を小文字にし、2語目以降の先頭を大文字にする**ローワーキャメルケース**（lowerCamelCase）が一般的です。
 
 ```java
 int studyMinutes = 45;
@@ -135,15 +134,15 @@ public class NamingExample {
 目標達成: true
 ```
 
-`studyMinutes`と`targetMinutes`には単位が含まれているため、比較しているものがわかりやすくなっています。`isCompleted`は「達成済みか」を表す`boolean`型の変数なので、`true`や`false`が入ることも名前から想像できます。
+`studyMinutes >= targetMinutes`は「学習時間が目標時間以上か」を調べる式です。どちらの変数名にも単位が含まれているので、分同士を比べるとわかります。今回は45分が30分以上なので、真偽値を入れる`boolean`型の`isCompleted`は`true`になります。
 
-<br><br><br>
+<br><br>
 
 ## 練習問題
 
 ### 問題
 
-次のプログラムは動きますが、変数名から用途がわかりにくくなっています。`a`・`b`・`c`を、それぞれ何を表すかわかる**キャメルケースの名前**に変更してください。
+次のプログラムは動きますが、変数名から用途がわかりにくくなっています。`a`・`b`・`c`を、それぞれ何を表すかわかる名前に変更してください。**1語なら小文字、複数の単語ならローワーキャメルケース**にしましょう。宣言だけでなく、計算や表示で使う箇所も合わせて直してください。
 
 ```java
 public class NamingPractice {
@@ -199,5 +198,5 @@ public class NamingPractice {
 
 - [Java SE 17 言語仕様 - 3.8 Identifiers](https://docs.oracle.com/javase/specs/jls/se17/html/jls-3.html#jls-3.8)
 - [Java SE 17 言語仕様 - 3.9 Keywords](https://docs.oracle.com/javase/specs/jls/se17/html/jls-3.html#jls-3.9)
-- [Oracle - Code Conventions: Naming Conventions](https://www.oracle.com/java/technologies/javase/codeconventions-namingconventions.html)
+- [Oracle - Code Conventions: Naming Conventions](https://www.oracle.com/java/technologies/javase/codeconventions-namingconventions.html)（1999年最終改訂の保存資料です。命名慣習の参考にしています）
 

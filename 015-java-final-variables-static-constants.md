@@ -8,7 +8,7 @@
 
 この記事ではJava 17を基準に、`final`で再代入を防ぐ方法と、`static final`でクラスに定数を定義する方法を解説します。あわせて、`final`を付けた配列の要素を変更できる理由も確認します。
 
-<br><br><br>
+<br><br>
 
 ## finalを付けると何が変わる？
 
@@ -107,6 +107,8 @@ public class Exam {
 
 合格点の表示と、合格までに必要な点数の計算で、同じ`PASSING_SCORE`を使っています。合格点が変わった場合は、宣言行の`60`を修正して再コンパイルすれば、両方に反映されます。
 
+ここでは合格点に届いていない人を想定しています。先ほどの訂正後の63点を使うと、差は`60 - 63`で負になります。合格した人も扱うときは、得点に応じて表示を分けましょう。
+
 | キーワード | この例での役割 |
 | --- | --- |
 | `private` | `Exam`クラス内で使えるようにし、外部からの直接アクセスを制限します。 |
@@ -184,9 +186,11 @@ public class FinalArrayExample {
 
 Javaの言語仕様では、`final`を付けた`int`などのプリミティブ型や`String`型の変数のうち、`60`や`5 * 12`のようにコンパイル時に値が決まる式（定数式）で初期化したものを「定数変数」と呼びます。
 
-今回の`PASSING_SCORE`はこの条件を満たします。配列の`scores`や、実行時に配列から値を読み取る`originalScore`には再代入できませんが、どちらも定数変数には該当しません。
+クラスの`PASSING_SCORE`と、最初の例の`final int passingScore = 60;`は、どちらも定数変数です。`static`は条件に含まれません。
 
-<br><br><br>
+一方、`final int passingScore;`と宣言して後から`60`を代入した場合、宣言時の初期化がないため、定数変数には該当しません。配列の`scores`は型が条件に合わず、`originalScore`は配列から読み取った値で初期化しているため、どちらも定数変数ではありません。
+
+<br><br>
 
 ## 練習問題
 
@@ -249,3 +253,4 @@ public class QuizScore {
 - [Java SE 17 言語仕様 - 8.3.1.1. static Fields](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.3.1.1)
 - [Java SE 17 言語仕様 - 6.1. Declarations（定数の命名規則）](https://docs.oracle.com/javase/specs/jls/se17/html/jls-6.html#jls-6.1)
 - [Java SE 17 言語仕様 - 16. Definite Assignment](https://docs.oracle.com/javase/specs/jls/se17/html/jls-16.html)
+- [Java SE 17 言語仕様 - 15.29. Constant Expressions（定数式）](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.29)

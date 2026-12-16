@@ -2,11 +2,11 @@
 
 ## はじめに
 
-Javaでは、整数を扱うために`int`と`Integer`という2つの型を利用できます。どちらも整数を扱いますが、値の持ち方や利用できる機能が異なります。
+試験で0点だった人と、まだ採点していない人を区別したいとします。どちらも`0`を入れてしまうと、後から見分けられません。ここで役立つのが、整数を扱う`int`と`Integer`の違いです。
 
-この記事ではJava 17を基準に、**プリミティブ型と参照型の違い**、ラッパークラス、自動的な型変換、`null`の注意点を解説します。
+この記事ではJava 17を基準に、**プリミティブ型と参照型の違い**、ラッパークラス、自動的な型変換、`null`の注意点を解説します。ファイル名のないコードは、それぞれ`main`メソッド内の抜粋です。
 
-<br><br><br>
+<br><br>
 
 ## プリミティブ型と参照型の違い
 
@@ -19,7 +19,7 @@ Javaの型は大きく2種類に分けられます。
 | インスタンスメソッドの呼び出し | できない | 参照先に対してできる |
 | `null`の代入 | できない | できる |
 
-**参照**とは、どのオブジェクトを指しているかを表す値です。オブジェクトそのものを変数に格納するのではなく、参照を通じて利用します。
+**参照**とは、どのオブジェクトを指しているかを表す値です。`null`は何も指していないことを表します。参照先のオブジェクトに対して呼び出す処理を、インスタンスメソッドといいます。
 
 ```java
 int number = 19;
@@ -73,7 +73,7 @@ public class ReferenceExample {
 
 `int[]`は整数の配列を扱う参照型です。`second = first`では配列自体はコピーされず、同じ配列への参照がコピーされます。そのため、`second[0]`（先頭の要素）を変更すると、`first[0]`からも変更後の値が読み取れます。
 
-ただし、参照型でも変数自体への再代入と、参照先の内容の変更は別の操作です。
+では、`second[0] = 20;`を`second = new int[] {20};`に置き換えたらどうでしょうか。`second`だけが新しい配列を指し、元の配列にある`first[0]`は`10`のままです。
 
 <br><br>
 
@@ -108,15 +108,15 @@ ArrayList<Integer> numbers = new ArrayList<>();
 numbers.add(10);
 ```
 
-この例を使用するには`import java.util.ArrayList;`が必要です。`ArrayList`の詳しい使い方は後の学習に譲ります。
+試すときは、ファイルの先頭でクラス宣言の前に`import java.util.ArrayList;`を書きます。`add(10)`で整数をリストに追加するときの変換は、後ほど説明します。
 
 通常の整数計算には`int`、オブジェクトとして扱う必要がある場合や、値が未設定であることを`null`で表したい場合には`Integer`を選びます。
 
 <br><br>
 
-## Stringがオブジェクトである理由
+## Stringクラスと文字列リテラルの関係
 
-正確には、`String`は文字列を表すクラス（参照型）であり、`"Java"`などの文字列リテラルはそのクラスのオブジェクトを表します。
+`String`は文字列を表すクラス（参照型）です。コードに直接書いた`"Java"`などの文字列リテラルは、そのクラスのインスタンス（オブジェクト）を指します。
 
 ```java
 String language = "Java";
@@ -129,11 +129,11 @@ System.out.println(language.length());
 4
 ```
 
-`length()`のようなメソッドを通じて文字列の情報を取得できます。`new`を書かなくても文字列リテラルを使えるのは、Javaが文字列を特別に扱う構文を備えているためです。
+`length()`は文字列の長さを`char`の単位で返します。`"Java"`は4単位です。`new`を書かなくても文字列リテラルを使えるのは、Javaが文字列を特別に扱う構文を備えているためです。
 
 なお、`String`はラッパークラスではありません。`char`に対応するラッパークラスは`Character`です。`String`も不変なので、文字列を結合しても元のオブジェクトの内容が変化するわけではありません。
 
-<br><br><br>
+<br><br>
 
 ## オートボクシングとアンボクシング
 
@@ -177,7 +177,7 @@ public class BoxingExample {
 
 `Integer boxed = number;`は`Integer.valueOf(number)`を使う場合と同様の変換です。`int unboxed = boxed;`では`boxed.intValue()`に相当する処理で整数値を取り出します。
 
-なお、ボクシングのたびに新しいオブジェクトが作られるとは限りません。既存のオブジェクトが再利用される場合もあります。
+なお、ボクシングのたびに新しいオブジェクトが作られるとは限りません。既存のオブジェクトが再利用される場合もあります。先ほどの`numbers.add(10);`でも、`int`の`10`が`Integer`に変換されます。
 
 <br><br>
 
@@ -206,13 +206,15 @@ int value = score; // 実行時にNullPointerException
 
 `String`などでも、`null`の変数に対して`length()`のようなインスタンスメソッドを呼び出すと同じ例外が発生します。
 
-未設定の可能性がある値は、先に`if (score != null)`などで確認してから利用しましょう。なお、ローカル変数は宣言しただけでは自動的に`null`や`0`が入るわけではありません。
+未設定かもしれない値は、先に`null`かどうかを確かめます。条件分岐の`if (条件) { 処理 }`は、条件が成り立つときだけ中の処理を実行します。`score == null`なら未採点、`score != null`なら点数が入っています。
+
+なお、メソッド内のローカル変数は宣言しただけでは自動的に`null`や`0`が入るわけではありません。
 
 <br><br>
 
 ## 注意：==とequals()の違い
 
-`int`同士の`==`は数値を比較しますが、`Integer`同士や`String`同士の`==`は同じオブジェクトを参照しているかを比較します。
+`int`同士の`==`は数値を比較します。`Integer`同士や`String`同士の`==`は、両方が`null`のとき、または同じオブジェクトを指すときに`true`になります。
 
 ```java
 String a = new String("Java");
@@ -228,13 +230,15 @@ false
 true
 ```
 
-ここでは違いを確認するために`new String()`で別々のオブジェクトを作っています。通常の文字列作成にこの書き方は不要です。
+ここでは`new String("Java")`で別々のオブジェクトを作ったため、`a == b`は`false`です。文字列の内容は同じなので、`a.equals(b)`は`true`になります。通常の文字列作成にこの書き方は不要です。
 
-`Integer`でも内容の比較には`equals()`を使います。`==`ではボクシング時のオブジェクトの再利用などによって結果が変わり得ます。ただし、`Integer`と`int`の比較ではアンボクシングが行われるため、数値比較になります。
+`Integer`同士の値を比べるときも`equals()`を使います。例えば`Integer x = 10;`と`Integer y = 10;`では同じオブジェクトが使われ、`x == y`は`true`です。他の数でもいつもそうなるとは限りません。
+
+一方、`Integer`と`int`を`==`で比べるときは、アンボクシングして数値を比較します。`score`が`null`なら、`score == null`は`true`ですが、`score == 0`は`NullPointerException`になります。
 
 `null`の可能性がある参照同士を比較する場合は、`java.util.Objects.equals(a, b)`も利用できます。
 
-<br><br><br>
+<br><br>
 
 ## 練習問題
 
@@ -289,9 +293,11 @@ public class ScorePractice {
 ## 参考資料
 
 - [Java SE 17 言語仕様 - Types, Values, and Variables](https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html)
-- [Java SE 17 言語仕様 - Boxing Conversion / Unboxing Conversion](https://docs.oracle.com/javase/specs/jls/se17/html/jls-5.html#jls-5.1.7)
+- [Java SE 17 言語仕様 - 5.1.7 Boxing Conversion](https://docs.oracle.com/javase/specs/jls/se17/html/jls-5.html#jls-5.1.7)
 - [Java SE 17 言語仕様 - Equality Operators](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.21)
 - [Java SE 17 API - Integer](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html)
 - [Java SE 17 API - String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
 - [Java SE 17 API - ArrayList](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ArrayList.html)
 - [Java SE 17 API - Objects](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Objects.html)
+- [Java SE 17 言語仕様 - 5.1.8 Unboxing Conversion](https://docs.oracle.com/javase/specs/jls/se17/html/jls-5.html#jls-5.1.8)
+- [Java SE 17 言語仕様 - 14.9 The if Statement](https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.9)

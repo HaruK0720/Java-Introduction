@@ -1,18 +1,16 @@
 # 【Java入門】mainメソッドの仕組みを解説｜argsの使い方と起動するクラスの指定方法
 
-<br>
-
 ## はじめに
 
 Javaのプログラムでよく見かける`public static void main(String[] args)`。実行開始地点として使われることは知っていても、それぞれの単語や`args`の意味はわかりにくいかもしれません。
 
 この記事ではJava 17を前提に、`main`メソッドの宣言、通常のメソッドとの違い、複数クラスの起動方法、コマンドライン引数の受け取り方を解説します。
 
-<br><br><br>
+<br><br>
 
 ## mainメソッドの宣言を分解する
 
-Java 17で一般的なコマンドラインアプリケーションを起動する際は、起動対象のクラスに次の形式のメソッドを用意します。
+ここではターミナルから`java クラス名`で起動します。Java 17でこの方法を使う場合、起動するクラスに次のようなメソッドを用意します。以下はメソッドだけの抜粋です。
 
 ```java
 public static void main(String[] args) {
@@ -25,21 +23,23 @@ public static void main(String[] args) {
 | 要素 | 意味 |
 | --- | --- |
 | `public` | クラスの外部からアクセスできる |
-| `static` | オブジェクトを作らなくても呼び出せる |
+| `static` | このクラスのオブジェクト（クラスをもとに作る実体）を作らずに呼び出せる |
 | `void` | 呼び出し元に値を返さない |
 | `main` | 起動時に呼び出されるメソッド名 |
 | `String[]` | 文字列を複数格納できる配列型 |
 | `args` | 受け取った配列を参照する引数名 |
 
-`String[] args`は、「文字列の配列を`args`という名前で受け取る」という意味です。`args`自体は予約語ではないため、`String[] values`のように別の名前にもできます。
+配列は、複数の値を順番に並べ、番号で取り出せるようにしたものです。`String[] args`は「文字列の配列を`args`という名前で受け取る」という意味です。`args`の部分は`values`などの別の名前にもできます。
 
-ただし、**Java 17の通常の起動方法では、`main`の名前と`public`・`static`・`void`、文字列配列を受け取る形式が重要**です。
+Java 17の通常の起動方法では、`main`の名前と`public`・`static`・`void`、文字列配列を受け取る形式が重要です。
+
+Java 25では、条件を満たせば引数のない`main`や`static`のない`main`も起動できます。ここで使う宣言は、Java 17でも25でも使えます。
 
 <br><br>
 
 ## mainメソッドと通常のメソッドの違い
 
-`main`もJavaのメソッドの一つですが、プログラムの**実行開始地点（エントリーポイント）**として特別な役割を持っています。
+`main`もJavaのメソッドの一つですが、プログラムの**実行開始地点**（エントリーポイント）として特別な役割を持っています。
 
 | 比較 | `main`メソッド | 通常のメソッド |
 | --- | --- | --- |
@@ -56,9 +56,9 @@ public static void printMessage(String name, String subject) {
 }
 ```
 
-このメソッドは、受け取った名前と科目を表示します。`static`が付いていても、それだけで実行開始地点になるわけではありません。
+このメソッドは、受け取った名前と科目を表示します。文字列同士の`+`は、その前後の文字列をつなぎます。`static`を付けるだけで実行開始地点になるわけではありません。
 
-<br><br><br>
+<br><br>
 
 ## String[] argsでコマンドライン引数を受け取る
 
@@ -87,7 +87,7 @@ public class MessageApp {
 }
 ```
 
-保存したフォルダでコンパイルし、引数を指定して実行します。
+UTF-8で保存し、同じフォルダで1行目のコンパイルに成功したら、2行目で引数を指定して実行します。
 
 ```bash
 javac -encoding UTF-8 MessageApp.java
@@ -113,7 +113,7 @@ Taroさんの学習科目: Java
 
 配列の位置は**0から数える**ことに注意しましょう。受け取った文字列は、`printMessage(args[0], args[1]);`によって通常のメソッドに渡されます。
 
-コード中の`if`は「引数が2個未満なら」という条件分岐で、`return;`はそこで`main`の処理を終了する命令です。
+`if (args.length < 2)`は「引数が2個未満なら」という条件分岐で、`return;`はそこで`main`の処理を終了する命令です。3個以上渡した場合も、表示に使うのは個数と先頭の2個の値だけです。
 
 <br>
 
@@ -130,7 +130,7 @@ java MessageApp
 
 引数がないとき、起動時の`args`は要素数0の配列です。`args[0]`などをそのまま参照すると実行時エラーになるため、`args.length`で個数を確認しています。
 
-なお、`java MessageApp "Taro Yamada" Java`のように引用符で囲むと、空白を含む名前を1つの引数として渡せます。引数が`100`のように見えても、`args`で受け取る時点では文字列です。
+たとえばPowerShellやbashでは、`java MessageApp "Taro Yamada" Java`のように引用符で囲むと、空白を含む名前を1つの引数として渡せます。`100`のように見える引数も、`args`で受け取る時点では文字列です。
 
 <br><br>
 
@@ -178,7 +178,7 @@ java HelpApp
 
 ### ① 引数の範囲外を参照する
 
-引数を1個しか渡していないときに`args[1]`を参照すると、`ArrayIndexOutOfBoundsException`が発生します。使う前に`args.length`を確認しましょう。
+引数が1個なら使えるのは`args[0]`だけです。`args[1]`を参照すると、配列の範囲を外れたことを表す例外（`ArrayIndexOutOfBoundsException`）が発生します。上の例では、その前に`return;`で処理を終えています。
 
 ### ② argsを必ず決まった名前だと思う
 
@@ -186,19 +186,22 @@ java HelpApp
 
 ### ③ クラス名に.javaや.classを付ける
 
-コンパイル済みクラスを実行する場合、基本的には`java MessageApp`のようにクラス名を指定します。`java MessageApp.java`は、Java 11以降の**ソースファイル直接実行**という別の起動方法です。
+コンパイル済みのクラスを実行する場合は、`java MessageApp`のようにクラス名を指定します。
 
-<br><br><br>
+`java MessageApp.java`は、Java 11以降の**ソースファイルを直接起動する方法**です。コンパイルした`MessageApp.class`の動作を確かめたいときは、拡張子を付けずに起動してください。
+
+<br><br>
 
 ## 練習問題
 
 ### 問題
 
-`ReverseArgs.java`を作成し、コマンドライン引数として受け取った**2つの単語を逆の順番で表示**してください。引数が2個未満なら、案内メッセージを表示して終了させます。
+`ReverseArgs.java`を作成し、コマンドライン引数の**先頭の2つの単語を逆の順番で表示**してください。3個目以降は使いません。引数が2個未満なら、`2つの単語を指定してください`と1行だけ表示して終了させます。
 
-実行コマンド：
+UTF-8で保存し、次の順にコンパイル・実行します。
 
 ```bash
+javac -encoding UTF-8 ReverseArgs.java
 java ReverseArgs red blue
 ```
 
@@ -209,7 +212,9 @@ java ReverseArgs red blue
 1番目: red
 ```
 
-ヒント：`args[0]`が最初の単語、`args[1]`が次の単語です。
+続けて`java ReverseArgs red`でも、案内だけが出るか試しましょう。
+
+ヒント　`args[0]`が最初の単語、`args[1]`が次の単語です。
 
 <br>
 
@@ -229,7 +234,9 @@ public class ReverseArgs {
 }
 ```
 
-`args[1]`を先に、`args[0]`を後に表示することで、入力順とは逆の並びになります。引数の個数を先に確認することで、引数不足によるエラーも防いでいます。
+`args[1]`を先に、`args[0]`を後に表示することで、入力順とは逆の並びになります。
+
+`red`だけなら`args.length`は1です。案内を表示した直後に`return;`で終わるため、存在しない`args[1]`には進みません。引数が0個のときも同じ案内が出ます。
 
 <br><br>
 
@@ -248,4 +255,5 @@ public class ReverseArgs {
 - [Oracle Java SE 17 - javaコマンド](https://docs.oracle.com/javase/jp/17/docs/specs/man/java.html)
 - [Java言語仕様 Java SE 17 - Chapter 12. Execution](https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html)
 - [Dev.java - Defining Methods](https://dev.java/learn/language/oop/classes-objects/defining-methods/)
-
+- [Java言語仕様 17 §10.4 - 配列の範囲と例外](https://docs.oracle.com/javase/specs/jls/se17/html/jls-10.html#jls-10.4)
+- [Java言語仕様 25 §12.1.4 - 起動できるmainの形式](https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html#jls-12.1.4)

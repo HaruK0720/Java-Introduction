@@ -1,7 +1,5 @@
 # 【Java入門】Javaの基本構造！クラスとメソッドの関係を理解する｜mainメソッドと処理の実行順序
 
-<br>
-
 ## はじめに
 
 Javaのコードを見ると、`class`や`main`、波括弧の`{ }`が何重にも並んでいます。
@@ -10,7 +8,7 @@ Javaのコードを見ると、`class`や`main`、波括弧の`{ }`が何重に�
 
 この記事では、Java 17を前提に、クラス・メソッド・ステートメントの関係と、`main`メソッドから処理が実行される仕組みを解説します。
 
-<br><br><br>
+<br><br>
 
 ## Javaプログラムの基本構造
 
@@ -48,7 +46,7 @@ Javaでは、波括弧`{ }`によってクラスやメソッドの範囲を表�
 
 ## mainメソッドは実行の開始地点
 
-Java 17で、一般的なコマンドラインアプリケーションを`java`コマンドから起動する場合、起動対象のクラスには次の形式の`main`メソッドを用意します。
+Java 17で、ターミナルから`java クラス名`と入力して起動する場合、クラスの中に次のような`main`メソッドを用意します。以下はメソッドだけを抜き出したものです。
 
 ```java
 public static void main(String[] args) {
@@ -56,18 +54,16 @@ public static void main(String[] args) {
 }
 ```
 
-`main`は、プログラムを起動したときに最初に呼び出されるメソッドです。
+`main`は、起動するクラスの初期化（使う前の準備）が終わった後に呼び出される、プログラムの入口です。
 
 - `public`：外部から呼び出せることを示します。
-- `static`：オブジェクトを作らずに呼び出せます。
-- `void`：戻り値がないことを示します。
-- `String[] args`：起動時に渡された文字列の引数を受け取ります。
+- `static`を付けると、そのクラスのオブジェクト（クラスをもとに作る実体）を作らずに呼び出せます。
+- `void`は、戻り値（呼び出し元に返す値）がないことを示します。
+- `String[] args`は、起動時に渡された文字列をまとめて受け取ります。
 
-なお、**プログラム全体に`main`メソッドが必ず1個しか置けないわけではありません**。複数のクラスに`main`を定義することもできますが、起動時には実行するクラスを選びます。
+複数のクラスに`main`を定義することもできます。その場合は起動時にクラスを1つ選びます。
 
-また、Javaを利用するすべての仕組みで`main`が必須というわけではありません。この記事では、基本的なコマンドラインアプリケーションを扱います。
-
-<br><br><br>
+<br><br>
 
 ## サンプルコード：2つのメソッドを使う
 
@@ -89,6 +85,8 @@ public class StudyPlan {
     }
 }
 ```
+
+UTF-8で保存し、同じフォルダで`javac -encoding UTF-8 StudyPlan.java`を実行します。成功したら`java StudyPlan`で起動してください。
 
 ### 実行結果
 
@@ -125,13 +123,15 @@ mainに戻る
 
 ここで重要なのは、**メソッドを定義しただけでは、その中の処理は実行されない**ことです。`showTopics`は、`main`から呼び出されたときに実行されます。
 
+`showTopics();`を続けて2回書けば、学習項目の2行がもう一度表示されます。呼び出しが終わるたびに、`main`の次の文に進むためです。
+
 今回は`main`から直接呼び出せるように、`showTopics`にも`static`を付けています。
 
 <br><br>
 
 ## ステートメントとメソッド定義の違い
 
-次の1行は、画面に文字列を表示する**ステートメント（文）**です。
+次の1行は、画面に文字列を表示する**ステートメント**（文）です。
 
 ```java
 System.out.println("学習開始");
@@ -139,7 +139,7 @@ System.out.println("学習開始");
 
 最後にセミコロン`;`が付いています。`showTopics();`もメソッドを呼び出すステートメントです。
 
-一方、次のコードは**メソッドの定義**です。
+一方、次は**メソッドの定義**です。比較しやすいように、先ほどの`showTopics`を出力文1つに短くしています。
 
 ```java
 public static void showTopics() {
@@ -155,7 +155,7 @@ public static void showTopics() {
 
 ### ① メソッドを書く場所を間違えない
 
-今回のようなメソッドは、**クラスの中、ほかのメソッドの外側**に定義します。`main`メソッドの内部に別のメソッドを定義することはできません。
+今回のようなメソッドは、**クラスの中、ほかのメソッドの外側**に定義します。`main`の処理として直接書けるのは、`showTopics();`のような呼び出しです。
 
 ### ② 定義した順番と実行順序は別
 
@@ -165,17 +165,19 @@ public static void showTopics() {
 
 ### ③ クラス名とファイル名に注意
 
-`public class StudyPlan`というトップレベルのクラスを定義した場合、ファイル名は`StudyPlan.java`にします。大文字と小文字も区別されます。
+今回の`public class StudyPlan`を`javac`でコンパイルする場合、ファイル名は`StudyPlan.java`にします。大文字と小文字にも注意しましょう。
 
-<br><br><br>
+<br><br>
 
 ## 練習問題
 
 ### 問題
 
-`WeeklySchedule`クラスを作成し、`main`メソッドから`printSchedule`メソッドを呼び出してください。
+`WeeklySchedule.java`に`WeeklySchedule`クラスを作成し、`main`メソッドから`printSchedule`メソッドを呼び出してください。
 
 `printSchedule`メソッドには、月曜日と火曜日の学習予定を表示する2つのステートメントを書きます。また、`main`では呼び出しの前後に開始・終了のメッセージを表示してください。
+
+完成したら、`printSchedule();`の呼び出しだけを消すと、どの行が残るか予想してください。
 
 **期待する実行結果**
 
@@ -186,7 +188,7 @@ public static void showTopics() {
 表示終了
 ```
 
-**ヒント：** `main`と`printSchedule`は同じクラスの中に別々に定義し、`main`内で`printSchedule();`と書いて呼び出します。
+**ヒント**　`main`と`printSchedule`は同じクラスの中に別々に定義します。どちらにも`static`を付けましょう。
 
 <br>
 
@@ -209,9 +211,11 @@ public class WeeklySchedule {
 
 ### 解答の解説
 
-最初に`main`の1行目が実行され、続いて`printSchedule()`が呼び出されます。
+最初に`main`の中で`予定を表示します`が出力され、続いて`printSchedule()`が呼び出されます。
 
-予定を2行表示したら`main`に戻り、最後の`表示終了`が出力されます。1つのクラスに複数のメソッドを定義し、処理を分担させる例です。
+予定を2行表示したら`main`に戻り、最後の`表示終了`が出力されます。
+
+呼び出しだけを消すと、`予定を表示します`と`表示終了`の2行が残ります。`printSchedule`の定義がそのままでも、そこへ処理が移らないからです。
 
 <br><br>
 
@@ -232,4 +236,4 @@ public class WeeklySchedule {
 - [Oracle Java SE 17 - javaコマンド](https://docs.oracle.com/javase/jp/17/docs/specs/man/java.html)
 - [Dev.java - Defining Methods](https://dev.java/learn/language/oop/classes-objects/defining-methods/)
 - [Oracle Java Tutorials - Expressions, Statements, and Blocks](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/expressions.html)（Java 8向け教材ですが、ここで紹介した文・ブロックの基本はJava 17にも共通です）
-
+- [Java言語仕様 17 §12.1 - クラスの初期化とmainの呼び出し](https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html#jls-12.1)

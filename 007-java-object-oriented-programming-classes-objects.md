@@ -8,7 +8,7 @@
 
 その際に役立つ考え方の一つが、**オブジェクト指向プログラミング**です。この記事ではJava 17を使い、「本の貸出」を例にオブジェクト・クラス・状態・振る舞いの関係を解説します。
 
-<br><br><br>
+<br><br>
 
 ## 現実世界の活動をプログラムで表す
 
@@ -46,11 +46,13 @@ Bookクラス（本の設計図）
    └─ designBook（「デザイン基礎」の本）
 ```
 
-同じ`Book`クラスから作ったオブジェクトでも、それぞれ別の状態を持てます。例えば、片方だけを貸出中にすることができます。
+同じ`Book`クラスから作ったオブジェクトでも、それぞれ別の状態を持てます。ここで、`javaBook`と`designBook`は、それぞれの本を指す変数の名前です。
 
-<br><br><br>
+<br><br>
 
 ## Javaで「本の貸出」を表してみる
+
+以下の2つのクラスを、まとめて**1つのファイル**に保存してください。処理は`LibraryApp`の`main`から始まります。
 
 **ファイル名：`LibraryApp.java`**
 
@@ -109,9 +111,9 @@ Java入門：貸出中
 2. `title`は本のタイトル、`borrowed`は貸出中かどうかを表す**フィールド**です。`boolean`には`true`か`false`が入ります。
 3. `new Book("Java入門")`でオブジェクトを作ります。`Book(String name)`は、作成時にタイトルを設定する**コンストラクタ**です。
 4. `javaBook.borrow()`で、その本の`borrowed`を`true`に変更します。
-5. `showStatus()`は状態に応じて表示を切り替えます。
+5. `showStatus()`の`if (borrowed)`は、`borrowed`が`true`なら「貸出中」、`false`なら`else`側の「貸出可能」を表示する分岐です。
 
-重要なのは、**`javaBook`を貸し出しても、`designBook`の状態は変わらない**点です。同じ設計図から作られていても、オブジェクトごとに状態を管理できます。
+**なぜ片方だけが貸出中になるのでしょうか。** この例では`new Book(...)`を2回実行し、別々の本を作りました。それぞれが自分の`borrowed`を持つため、`javaBook.borrow()`を呼んでも、`designBook`が指す本の状態は変わりません。
 
 なお、この例では学習のため、貸出可能かどうかの厳密なチェックなどは省略しています。
 
@@ -123,7 +125,7 @@ Java入門：貸出中
 
 ただし、オブジェクト指向は、現実世界を完全に再現するための仕組みではありません。必要な特徴だけを取り出してモデル化します。また、プログラムに登場するオブジェクトは、本や人などの物理的なものだけでなく、注文・予約・処理結果などの概念を表す場合もあります。
 
-<br><br><br>
+<br><br>
 
 ## 練習問題
 
@@ -131,7 +133,7 @@ Java入門：貸出中
 
 先ほどの`Book`クラスに、**本を返却する`returnBook()`メソッド**を追加してください。
 
-`javaBook`を貸し出して状態を表示した後、返却してもう一度状態を表示するプログラムにしましょう。
+今回は「Java入門」1冊だけを使います。`main`では`javaBook`を貸し出して状態を表示し、返却してもう一度状態を表示してください。最初の例の表示処理は、この2回に置き換えます。
 
 **期待する実行結果**
 
@@ -203,7 +205,7 @@ class Book {
 
 ## 参考資料
 
-- [Dev.java - Objects, Classes, Interfaces, Packages, and Inheritance](https://dev.java/learn/oop/)
-- [Dev.java - Classes and Objects](https://dev.java/learn/language/oop/classes-objects/)
+- [Dev.java - Objects, Classes, Interfaces, Packages, and Inheritance](https://dev.java/learn/language/oop/classes/)
+- [Dev.java - Classes and Objects](https://dev.java/learn/language/oop/classes-objects/)（特に[Creating and Using Objects](https://dev.java/learn/language/oop/classes-objects/creating-objects/)）
 - [Oracle Java Tutorials - What Is an Object?](https://docs.oracle.com/javase/tutorial/java/concepts/object.html)（Java 8向け教材ですが、オブジェクトの基本概念はJava 17にも共通です）
 
