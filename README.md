@@ -50,3 +50,5 @@ Javaをこれから学ぶ方、基礎を復習したい方など、どなたで�
 [【Java入門】intとIntegerは何が違う？プリミティブ型・参照型・ラッパークラスの仕組み](https://github.com/HaruK0720/Java-Introduction/blob/main/014-java-primitive-reference-types-wrapper-autoboxing.md)
 
 [【Java入門】finalとstatic finalの使い分け｜定数の書き方と再代入のルール](https://github.com/HaruK0720/Java-Introduction/blob/main/015-java-final-variables-static-constants.md)
+
+[【Java入門】計算結果を変数に代入する方法｜時間の変換で学ぶ四則演算と余りの活用](https://github.com/HaruK0720/Java-Introduction/blob/main/016-java-arithmetic-assignment-time-conversion.md)
