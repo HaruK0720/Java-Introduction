@@ -52,3 +52,5 @@ Javaをこれから学ぶ方、基礎を復習したい方など、どなたで�
 [【Java入門】finalとstatic finalの使い分け｜定数の書き方と再代入のルール](https://github.com/HaruK0720/Java-Introduction/blob/main/015-java-final-variables-static-constants.md)
 
 [【Java入門】計算結果を変数に代入する方法｜時間の変換で学ぶ四則演算と余りの活用](https://github.com/HaruK0720/Java-Introduction/blob/main/016-java-arithmetic-assignment-time-conversion.md)
+
+[【Java入門】なぜ足し算の結果が「8015」になる？ +による数値の計算と文字列連結の違い](https://github.com/HaruK0720/Java-Introduction/blob/main/017-java-addition-string-concatenation-evaluation-order.md)
