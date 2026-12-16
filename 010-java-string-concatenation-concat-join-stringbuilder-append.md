@@ -4,11 +4,11 @@
 
 ## はじめに
 
-Javaでは、名前とメッセージを組み合わせたり、複数の単語を区切り文字でつないだりして、1つの文字列を作ることがあります。これを**文字列結合（文字列連結）**と呼びます。
+Javaでは、名前とメッセージを組み合わせたり、複数の単語を区切り文字でつないだりして、1つの文字列を作ることがあります。これを**文字列結合**（文字列連結）と呼びます。
 
-前回扱った`+`演算子のほかにも、`String`クラスのメソッドや`StringBuilder`を使う方法があります。この記事では、Java 17で利用できる5つの方法と、場面に応じた使い分けを学びます。
+`+`演算子のほかにも、文字列を表す`String`クラスのメソッドや`StringBuilder`を使う方法があります。この記事では、Java 17で利用できる5つの方法と、場面に応じた使い分けを学びます。
 
-<br><br><br>
+<br><br>
 
 ## 文字列をつなぐ5つの方法
 
@@ -21,6 +21,8 @@ Javaでは、名前とメッセージを組み合わせたり、複数の単語�
 | `String.format()` | 決まった形式の文章に値を埋め込む |
 
 `String.format()`は厳密には「文字列の書式設定」のためのメソッドですが、複数の値を組み合わせた文章を作るときにも役立ちます。
+
+以下の①〜⑤は、それぞれ別の例として`main`の中に書く抜粋です。まとめて試すには、後半の`StringCombineExample.java`を使ってください。
 
 <br><br>
 
@@ -45,7 +47,7 @@ String text = "Java";
 String result = text.concat("入門");
 ```
 
-`concat()`は、**呼び出し元の文字列の末尾に、指定した文字列をつないだ結果を返す**メソッドです。
+`concat()`は、**呼び出し元の文字列の末尾に、指定した文字列をつないだ結果を返す**メソッドです。この例の`text`は`"Java"`のまま、結果を受け取った`result`は`"Java入門"`です。
 
 ここで大切なのは、`String`は一度作ると内容を変更できない（**不変／イミュータブル**）という点です。`text.concat("入門")`だけを実行しても、元の`text`が`"Java入門"`に変わるわけではありません。結合結果を使うには、戻り値を受け取ります。
 
@@ -75,7 +77,7 @@ builder.append(" / ").append(30).append("分");
 String result = builder.toString();
 ```
 
-`append()`は`StringBuilder`が持つ文字列の末尾に、値を追加します。`toString()`で完成した内容を`String`として取得できます。
+`append()`は`StringBuilder`の末尾に値を追加し、同じ`StringBuilder`を返すので、`.append(30).append("分")`と続けて書けます。`toString()`で完成した内容を`String`として取得できます。
 
 `String`とは異なり、`StringBuilder`は**同じオブジェクトの内容を変更しながら**文字列を作れます。特にループなどで何度も追加する場合に便利です。ただし、短い結合でも常に`+`より速いと決めつける必要はありません。
 
@@ -91,7 +93,7 @@ String message = String.format("%sさんの点数は%d点", name, score);
 
 `%s`は文字列などを、`%d`は整数を埋め込むための**書式指定子**です。メッセージの形が決まっている場合に、文字列と値の対応が読み取りやすくなります。
 
-<br><br><br>
+<br><br>
 
 ## サンプルコードで5つを比較する
 
@@ -130,7 +132,7 @@ javac -encoding UTF-8 StringCombineExample.java
 java StringCombineExample
 ```
 
-**実行結果**
+**実行結果**（日本の地域設定の例）
 
 ```text
 +: さくらさんの点数は85点
@@ -140,7 +142,7 @@ builder: 今日の学習: Java / 30分
 format: さくらさんの点数は85点
 ```
 
-`+`と`String.format()`は同じ文章を作っていますが、前者は値を順につなぎ、後者は文章の指定位置に値を埋め込みます。
+この例では`+`と`String.format()`が同じ文章を作っています。前者は値を順につなぎ、後者は文章の指定位置に値を埋め込みます。なお、`%d`で表示される数字の表記は、実行環境の地域設定（ロケール）によって異なることがあります。
 
 `concat()`と`join()`は、文字列をつなぐ点では似ていますが、区切り文字を自動で入れたいなら`join()`が適しています。`StringBuilder`は`append()`を呼ぶたびに内容が増えていきます。
 
@@ -157,13 +159,13 @@ format: さくらさんの点数は85点
 - `String.join()`は区切り文字を**要素と要素の間**に入れます。末尾には自動で追加しません。
 - 数値を含む文字列結合では、`+`による加算と連結を混同しないようにします。
 
-<br><br><br>
+<br><br>
 
 ## 練習問題
 
 ### 問題
 
-次の3科目を、`String.join()`を使って` / `でつないでください。その後、`+`演算子を使って、名前を付けたメッセージとして表示しましょう。
+次の3科目を、`String.join()`を使って`" / "`（スラッシュの前後に半角スペースを1つずつ）でつないでください。その後、`+`演算子を使って、名前を付けたメッセージとして表示しましょう。
 
 - 名前：`Aoi`
 - 科目：`Java`、`SQL`、`CSS`
@@ -194,14 +196,14 @@ public class StudySubjects {
 }
 ```
 
-まず`String.join()`で3科目の間に` / `を入れ、1つの文字列を作ります。続いて`+`演算子で名前と説明文をつなぐことで、期待したメッセージになります。
+まず`String.join()`で3科目の間に`" / "`を入れ、1つの文字列を作ります。3科目なら区切りは2か所だけで、末尾には付きません。続いて`+`演算子で名前と説明文をつなぎます。
 
 <br><br>
 
 ## まとめ
 
 - `+`は短い文字列の結合に手軽に使えます。
-- `concat()`は文字列の末尾に追加した**新しい結果**を返します。
+- `concat()`は、元の文字列を変更せずに結合結果を返します。
 - `String.join()`は複数の文字列を区切り文字付きで結合します。
 - `StringBuilder.append()`は文字列を段階的・繰り返し組み立てるときに便利です。
 - `String.format()`は決まった形式の文章に値を埋め込む方法です。
@@ -215,4 +217,5 @@ public class StudySubjects {
 - [Java SE 17 言語仕様 - 文字列連結演算子`+`](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.18.1)
 - [Java SE 17 API - String（concat・join・format）](https://docs.oracle.com/javase/jp/17/docs/api/java.base/java/lang/String.html)
 - [Java SE 17 API - StringBuilder（append・toString）](https://docs.oracle.com/javase/jp/17/docs/api/java.base/java/lang/StringBuilder.html)
+- [Java SE 17 API - Formatter（書式指定子と数値の地域設定）](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Formatter.html)
 
