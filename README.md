@@ -43,3 +43,4 @@ Java 17を基準にしています。番号はこのリポジトリでの順番�
 | 015 | [【Java入門】finalとstatic finalの使い分け｜定数の書き方と再代入のルール](015-java-final-variables-static-constants.md) |
 | 016 | [【Java入門】計算結果を変数に代入する方法｜時間の変換で学ぶ四則演算と余りの活用](016-java-arithmetic-assignment-time-conversion.md) |
 | 017 | [【Java入門】なぜ足し算の結果が「8015」になる？ +による数値の計算と文字列連結の違い](017-java-addition-string-concatenation-evaluation-order.md) |
+[【Java入門】なぜ「x = x + 1」が成り立つ？変数の更新と複合代入演算子の使い方](https://github.com/HaruK0720/Java-Introduction/blob/main/018-java-compound-assignment-operators-type-conversion.md)
