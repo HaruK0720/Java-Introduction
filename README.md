@@ -60,4 +60,16 @@ Java 17を基準にしています。番号はこのリポジトリでの順番�
 
 **018** [【Java入門】なぜ「x = x + 1」が成り立つ？変数の更新と複合代入演算子の使い方](018-java-compound-assignment-operators-type-conversion.md)
 
-**19** [【Java入門】i++と++iは何が違う？インクリメント・デクリメントの前置と後置を解説](https://github.com/HaruK0720/Java-Introduction/blob/main/019-java-increment-decrement-prefix-postfix.md)
+**019** [【Java入門】i++と++iは何が違う？インクリメント・デクリメントの前置と後置を解説](https://github.com/HaruK0720/Java-Introduction/blob/main/019-java-increment-decrement-prefix-postfix.md)
+
+**020** [【Java入門】new演算子は何をしている？インスタンス化とコンストラクタ、参照の仕組みを解説](https://github.com/HaruK0720/Java-Introduction/blob/main/020-java-new-operator-constructor-instance-reference.md)
+
+**021** [【Java入門】ArrayListの使い方｜配列との違いとadd()・get()・size()の基本を解説](https://github.com/HaruK0720/Java-Introduction/blob/main/021-java-arraylist-add-get-size.md)
+
+**022** [【Java入門】ArrayListの要素を編集する方法｜add()・set()・remove()・clear()の使い分け](https://github.com/HaruK0720/Java-Introduction/blob/main/022-java-arraylist-add-set-remove-clear.md)
+
+**023** [【Java入門】ArrayListから要素を検索する方法｜indexOf()・contains()・lastIndexOf()の使い分け](https://github.com/HaruK0720/Java-Introduction/blob/main/023-java-arraylist-indexof-contains-lastindexof-isempty.md)
+
+**024** [【Java入門】ArrayListを昇順・降順に並び替える方法｜Collections.sort()とreverse()の違いも解説](https://github.com/HaruK0720/Java-Introduction/blob/main/024-java-arraylist-collections-sort-reverse-reverseorder.md)
+
+**025** [【Java入門】ArrayListをコピーしたのに元のデータも変わる？浅いコピーと深いコピーの違いを解説](https://github.com/HaruK0720/Java-Introduction/blob/main/025-java-arraylist-reference-shallow-deep-copy.md)
